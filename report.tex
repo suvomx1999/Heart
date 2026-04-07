@@ -1,0 +1,238 @@
+\documentclass[12pt,a4paper]{article}
+
+% Formatting Guidelines
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times} % Times New Roman font
+\usepackage[margin=1in]{geometry} % 1 inch margins
+\usepackage{setspace}
+\setstretch{1.5} % 1.5 line spacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+
+\begin{document}
+
+% --- Title Page ---
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge \textbf{Heart Disease Prediction System using Machine Learning}} \\
+    \vspace{2cm}
+    
+    {\Large \textbf{Course Code: 21CSS303T -- Data Science}} \\
+    \vspace{2cm}
+    
+    {\large \textbf{Student Name:}} [Your Name] \\
+    {\large \textbf{Register Number:}} [Your Register Number] \\
+    \vspace{1cm}
+    
+    {\large \textbf{Department:}} [Your Department Name] \\
+    \vspace{1cm}
+    
+    {\large \textbf{Faculty Name:}} [Faculty Name] \\
+    \vspace{1cm}
+    
+    {\large \textbf{Institution Name:}} [Institution Name] \\
+    \vspace{1cm}
+    
+    {\large \textbf{Academic Year:}} 2025 -- 2026 \\
+    
+    \vfill
+\end{titlepage}
+
+% --- Abstract ---
+\newpage
+\section*{Abstract}
+This project addresses the critical problem of heart disease prediction, which remains a leading cause of mortality worldwide. Using the Cleveland Heart Disease dataset, a comprehensive data science pipeline was implemented to predict the presence of heart disease based on medical attributes such as age, cholesterol, and chest pain type. The methodology involved extensive exploratory data analysis (EDA), data cleaning, and feature engineering. Multiple machine learning techniques, including Logistic Regression, Random Forest, Support Vector Machines (SVM), and XGBoost, were applied and compared. An Ensemble (Voting) Classifier was also developed to combine the strengths of the individual models. The Ensemble classifier achieved an accuracy of approximately 84.2\% and an F1-score of 0.86. Key predictors were identified through feature importance analysis, and a custom risk score generator was developed to provide clinical decision support. The results demonstrate the effectiveness of machine learning in early diagnosis and risk assessment for cardiovascular diseases.
+
+% --- Introduction ---
+\newpage
+\section{Introduction}
+\subsection{Background of the problem}
+Heart disease refers to a range of conditions that affect the heart, including blood vessel diseases, heart rhythm problems, and congenital heart defects. Early detection is crucial for effective treatment and management, yet traditional diagnostic methods can be expensive and time-consuming.
+
+\subsection{Importance of Data Science}
+Data Science plays a pivotal role in modern healthcare by enabling the analysis of large-scale medical datasets. Through predictive modeling and statistical analysis, data-driven approaches can identify patterns that are not easily discernible by human observation, leading to more accurate and efficient diagnostic tools.
+
+\subsection{Objectives of the project}
+The primary objectives of this project are:
+\begin{itemize}
+    \item To perform comprehensive Exploratory Data Analysis (EDA) on the heart disease dataset.
+    \item To implement and compare multiple machine learning classifiers for disease prediction.
+    \item To develop a risk assessment tool that provides probabilistic risk scores.
+    \item To identify the most significant features contributing to heart disease risk.
+\end{itemize}
+
+% --- Dataset Description ---
+\section{Dataset Description}
+\subsection{Source of dataset}
+The dataset used in this project is the Cleveland Heart Disease dataset, obtained from the UCI Machine Learning Repository (open data).
+
+\subsection{Number of rows and columns}
+The dataset consists of 920 rows and 16 columns (attributes).
+
+\subsection{Feature description}
+Key features include:
+\begin{itemize}
+    \item \textbf{age}: Age of the patient.
+    \item \textbf{sex}: Gender (Male/Female).
+    \item \textbf{cp}: Chest pain type (Typical angina, Atypical angina, Non-anginal, Asymptomatic).
+    \item \textbf{trestbps}: Resting blood pressure.
+    \item \textbf{chol}: Serum cholesterol.
+    \item \textbf{fbs}: Fasting blood sugar > 120 mg/dl.
+    \item \textbf{thalch}: Maximum heart rate achieved.
+    \item \textbf{oldpeak}: ST depression induced by exercise relative to rest.
+    \item \textbf{target}: Presence of heart disease (Binary: 0 = No, 1 = Yes).
+\end{itemize}
+
+\subsection{Data types}
+The dataset contains a mix of integer (int64), floating-point (float64), and categorical (object/bool) data types.
+
+% --- Methodology ---
+\section{Methodology}
+
+\subsection{Step 1: Data Acquisition}
+The dataset was loaded into a Pandas DataFrame from a CSV file (`heart_disease_uci.csv`). Initial exploration included displaying the dataset shape, head, and info to understand the underlying structure.
+
+\subsection{Step 2: Data Cleaning \& Preparation}
+\begin{itemize}
+    \item \textbf{Handling missing values}: Numerical features were filled with the median, while categorical features were filled with the mode.
+    \item \textbf{Removing duplicates}: The dataset was checked for duplicate rows, ensuring data integrity.
+    \item \textbf{Outlier detection}: IQR method and box plots were used to visualize and identify outliers in columns like `chol` and `trestbps`.
+    \item \textbf{Data transformation}: Categorical variables were encoded using `LabelEncoder` for compatibility with machine learning models.
+\end{itemize}
+
+\subsection{Step 3: Data Wrangling}
+Summary statistics were generated to understand the distribution of features. The target variable `num` was transformed into a binary `target` (0 for no disease, 1 for any level of disease) to simplify the classification task.
+
+\subsection{Step 4: Visualization}
+Various graphical representations were used to explore the dataset and reveal underlying patterns:
+\begin{itemize}
+    \item \textbf{Bar plot}: The distribution of the target variable shows the prevalence of heart disease in the dataset (see Figure \ref{fig:target_dist}).
+    \item \textbf{Histogram}: The age distribution of patients indicates a concentration of samples in the 50--70 age group (see Figure \ref{fig:age_dist}).
+    \item \textbf{Scatter plot}: The relationship between cholesterol and maximum heart rate achieved highlights potential risk zones (see Figure \ref{fig:scatter_plot}).
+    \item \textbf{Box plot}: IQR-based box plots were used to identify outliers in physiological measurements (see Figure \ref{fig:box_plot}).
+    \item \textbf{Heatmap}: A correlation heatmap was generated to identify collinearity among features (see Figure \ref{fig:heatmap}).
+\end{itemize}
+
+% --- Figures Section (Placeholder Graphics) ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{target_distribution.png}
+    \caption{Distribution of Heart Disease Presence (0: No, 1: Yes)}
+    \label{fig:target_dist}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{age_distribution.png}
+    \caption{Histogram of Patient Age Distribution}
+    \label{fig:age_dist}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{chol_vs_thalch.png}
+    \caption{Scatter Plot: Cholesterol vs Max Heart Rate Achieved}
+    \label{fig:scatter_plot}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{outliers_boxplot.png}
+    \caption{Box Plot for Outlier Detection in Numerical Columns}
+    \label{fig:box_plot}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{correlation_heatmap.png}
+    \caption{Correlation Heatmap of Physiological Features}
+    \label{fig:heatmap}
+\end{figure}
+
+\subsection{Step 5: Model Building}
+Four supervised learning classifiers were implemented, along with an Ensemble (Voting) Classifier that combines their predictions:
+\begin{enumerate}
+    \item Logistic Regression (C=0.1)
+    \item Random Forest Classifier (n\_estimators=200, min\_samples\_split=5)
+    \item Support Vector Machine (SVM) (C=1, rbf)
+    \item XGBoost Classifier (learning\_rate=0.01, max\_depth=3)
+    \item Ensemble (Voting) Classifier (Soft Voting)
+\end{enumerate}
+The data was split into 80\% training and 20\% testing sets. Preprocessing pipelines were used to handle numerical imputation (median), scaling (StandardScaler), and categorical encoding (OneHotEncoder) in a unified manner. Hyperparameter optimization was conducted via GridSearchCV to find the best configuration for each model.
+
+% --- Results and Discussion ---
+\section{Results and Discussion}
+\subsection{Interpretation of graphs}
+The analytical visualizations provided several clinical insights:
+\begin{itemize}
+    \item \textbf{Feature Importance}: Figure \ref{fig:feature_importance} demonstrates that `thalch`, `oldpeak`, and `age` are the strongest indicators of heart disease. The one-hot encoded features reveal specific chest pain types (asymptomatic) as significant predictors.
+    \item \textbf{Model Comparison}: The comparative bar chart (Figure \ref{fig:model_comp}) shows that the Ensemble (Voting) Classifier and individual tuned models like SVM and Random Forest provide consistent performance across all metrics.
+    \item \textbf{ROC Analysis}: The ROC curves (Figure \ref{fig:roc_curves}) illustrate the performance of optimized classifiers, with all models achieving an AUC above 0.85, indicating strong discriminative power.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{feature_importance.png}
+    \caption{Top 15 Feature Importances (Optimized Random Forest)}
+    \label{fig:feature_importance}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{model_comparison.png}
+    \caption{Model Performance Comparison (Optimized Metrics)}
+    \label{fig:model_comp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{roc_curves.png}
+    \caption{ROC Curves for Optimized Classifiers}
+    \label{fig:roc_curves}
+\end{figure}
+
+\subsection{Model accuracy}
+The models were evaluated using Accuracy, Precision, Recall, and F1-Score.
+\begin{table}[H]
+    \centering
+    \caption{Model Performance Comparison (Optimized)}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+        \midrule
+        Ensemble (Voting) & 0.842 & 0.892 & 0.835 & 0.863 \\
+        SVM & 0.837 & 0.883 & 0.835 & 0.858 \\
+        Random Forest & 0.837 & 0.891 & 0.826 & 0.857 \\
+        XGBoost & 0.837 & 0.891 & 0.826 & 0.857 \\
+        Logistic Regression & 0.804 & 0.854 & 0.807 & 0.830 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Key findings}
+The Ensemble (Voting) Classifier provided the most balanced performance. Feature importance analysis revealed that `thalch`, `oldpeak`, and `age` remain the primary predictors. The implementation of robust pipelines and hyperparameter tuning led to a more generalized model compared to baseline versions.
+
+% --- Conclusion ---
+\section{Conclusion}
+\subsection{Summary of outcomes}
+The project successfully developed an optimized prediction system. By employing advanced techniques like ensemble learning and systematic hyperparameter tuning, the final models achieved high stability and predictive power on the Cleveland dataset.
+
+\subsection{Limitations}
+The dataset size remains a constraint, and further improvements could be achieved by addressing potential data drift in real-world scenarios.
+
+\subsection{Future scope}
+Future work could involve deep learning approaches, larger-scale data integration, and fine-tuning the ensemble weights for specific clinical requirements.
+
+% --- References ---
+\section*{References}
+[1] J. Grus, Data Science from Scratch, O’Reilly, 2019. \\
+[2] W. McKinney, Python for Data Analysis, O’Reilly, 2018. \\
+[3] F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' Journal of Machine Learning Research, 2011.
+[4] T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' KDD, 2016.
+
+\end{document}
